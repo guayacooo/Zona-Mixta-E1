@@ -1,0 +1,35 @@
+---
+/*
+  Botón reutilizable.
+  - Con `href` se dibuja como enlace <a> (para navegar).
+  - Sin `href` se dibuja como <button> (para acciones, por ejemplo un formulario).
+  - `primario`: fondo verde con letras blancas. `secundario`: fondo blanco con borde negro.
+*/
+
+interface Props {
+  href?: string;
+  variante?: "primario" | "secundario";
+  type?: "button" | "submit";
+  class?: string;
+}
+
+const { href, variante = "primario", type = "button", class: clase } = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-zm border px-6 py-3 font-sans text-lg font-bold tracking-wide shadow-suave transition duration-200 hover:-translate-y-0.5 hover:shadow-suave-lg active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+
+const variantes = {
+  primario: "border-verde bg-verde text-blanco hover:border-verde-oscuro hover:bg-verde-oscuro",
+  secundario: "border-negro bg-blanco text-negro hover:bg-gris-claro",
+};
+---
+
+{href ? (
+  <a href={href} class:list={[base, variantes[variante], clase]}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class:list={[base, variantes[variante], clase]}>
+    <slot />
+  </button>
+)}

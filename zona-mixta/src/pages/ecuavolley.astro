@@ -1,0 +1,39 @@
+---
+/*
+  Página Ecuavolley (ruta "/ecuavolley").
+  Los puntos de cobertura se pasan como datos al componente CoberturaDeporte.
+*/
+import Layout from "../layouts/Layout.astro";
+import CabeceraPagina from "../components/ui/CabeceraPagina.astro";
+import CoberturaDeporte from "../components/deportes/CoberturaDeporte.astro";
+import Siguenos from "../components/inicio/Siguenos.astro";
+
+const puntos = [
+  {
+    titulo: "Campeonatos",
+    texto: "Torneos barriales, interparroquiales y nacionales, con sus resultados y finales.",
+  },
+  {
+    titulo: "Protagonistas",
+    texto: "Los tríos y jugadores que hacen historia: colocador, servidor y volador.",
+  },
+  {
+    titulo: "Reglas y cultura",
+    texto:
+      "Lo que diferencia al ecuavolley del vóley tradicional y por qué se juega en todo el país.",
+  },
+];
+---
+
+<Layout
+  title="Ecuavolley | Zona Mixta"
+  description="Ecuavolley en Zona Mixta: campeonatos barriales y nacionales, canchas y tríos protagonistas."
+>
+  <CabeceraPagina
+    etiqueta="Deporte"
+    titulo="Ecuavolley"
+    texto="El deporte más nuestro: de la cancha del barrio a los campeonatos que llenan graderíos."
+  />
+  <CoberturaDeporte deporte="Ecuavolley" puntos={puntos} />
+  <Siguenos />
+</Layout>

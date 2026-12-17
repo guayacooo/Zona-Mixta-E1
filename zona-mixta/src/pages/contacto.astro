@@ -1,0 +1,20 @@
+---
+/*
+  Página Contacto (ruta "/contacto").
+*/
+import Layout from "../layouts/Layout.astro";
+import CabeceraPagina from "../components/ui/CabeceraPagina.astro";
+import DatosContacto from "../components/contacto/DatosContacto.astro";
+---
+
+<Layout
+  title="Contacto | Zona Mixta"
+  description="Escríbele a Zona Mixta con tus datos, resultados de campeonatos o ideas para una nota deportiva."
+>
+  <CabeceraPagina
+    etiqueta="Contacto"
+    titulo="Hablemos de deporte"
+    texto="Escríbenos con tu dato, tu resultado o tu idea para una nota."
+  />
+  <DatosContacto />
+</Layout>

@@ -1,0 +1,46 @@
+---
+/*
+  Portada: la primera sección del Inicio. Contiene el único <h1> de la página.
+  Celular: foto arriba y texto abajo. Computadora: texto a la izquierda y foto a la derecha (50/50).
+*/
+import { Image } from "astro:assets";
+import Boton from "../ui/Boton.astro";
+import portada from "../../assets/portada-e1.jpg";
+---
+
+<section id="inicio" class="border-b border-borde">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
+    <div class="grid gap-10 md:grid-cols-2 md:items-center">
+      <div class="order-2 md:order-1" data-revelar>
+        <p class="text-sm font-bold tracking-[0.25em] text-verde-oscuro uppercase">
+          Noticia principal · Especial editorial
+        </p>
+
+        <h1 class="mt-3 text-5xl font-semibold leading-tight md:text-6xl">
+          El deporte, <em class="text-verde-oscuro">más allá del marcador.</em>
+        </h1>
+
+        <p class="mt-6 max-w-md text-lg text-gris">
+          Resultados, análisis y entrevistas de fútbol, basket y ecuavolley, contados con calma y
+          desde la cancha.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Boton href="#deportes">Ver deportes</Boton>
+          <Boton href="/contacto" variante="secundario">
+            Escríbenos
+          </Boton>
+        </div>
+      </div>
+
+      <div class="order-1 md:order-2" data-revelar>
+        <Image
+          src={portada}
+          alt="Implementos de varios deportes sobre césped artificial: balones de fútbol, básquet y fútbol americano, guantes de boxeo, raquetas de tenis, bate y guante de béisbol, casco y tarjetas de árbitro."
+          class="w-full rounded-zm object-cover shadow-suave-lg"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </div>
+</section>

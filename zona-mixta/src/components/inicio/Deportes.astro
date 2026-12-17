@@ -1,0 +1,53 @@
+---
+/*
+  Deportes: una tarjeta por deporte con lo que cubre Zona Mixta y un enlace a su página.
+  Los datos viven en la lista `deportes` y se recorren con map().
+*/
+import Seccion from "../ui/Seccion.astro";
+import Contenedor from "../ui/Contenedor.astro";
+
+const deportes = [
+  {
+    nombre: "Fútbol",
+    texto:
+      "La LigaPro, la Tri y las grandes ligas del mundo: previas, resultados y lo que dejó cada fecha.",
+    href: "/futbol",
+  },
+  {
+    nombre: "Basket",
+    texto:
+      "Liga nacional, NBA y torneos internacionales, con estadísticas y las jugadas que marcaron el partido.",
+    href: "/basket",
+  },
+  {
+    nombre: "Ecuavolley",
+    texto:
+      "El deporte de barrio más nuestro: campeonatos, canchas y los tríos que se hacen leyenda.",
+    href: "/ecuavolley",
+  },
+];
+---
+
+<Seccion
+  id="deportes"
+  etiqueta="Cobertura"
+  titulo="Nuestros deportes"
+  intro="Tres deportes, una misma forma de contarlos: con datos claros y la voz de quienes los juegan."
+>
+  <ul class="grid gap-6 md:grid-cols-3" data-revelar-cascada>
+    {deportes.map((deporte) => (
+      <li>
+        <Contenedor class="flex h-full flex-col">
+          <h3 class="text-3xl font-semibold">{deporte.nombre}</h3>
+          <p class="mt-3 flex-1 text-gris">{deporte.texto}</p>
+          <a
+            href={deporte.href}
+            class="mt-6 font-bold text-verde-oscuro underline-offset-4 transition hover:underline"
+          >
+            Ver {deporte.nombre.toLowerCase()} →
+          </a>
+        </Contenedor>
+      </li>
+    ))}
+  </ul>
+</Seccion>

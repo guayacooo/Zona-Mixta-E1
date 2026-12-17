@@ -1,0 +1,44 @@
+---
+/*
+  Contenedor para cada sección de la página.
+  Da a todas las secciones el mismo ancho, márgenes y estilo de título.
+
+  Uso:
+    <Seccion id="deportes" etiqueta="Cobertura" titulo="Nuestros deportes" intro="...">
+      ...contenido...
+    </Seccion>
+*/
+
+interface Props {
+  id?: string;
+  etiqueta?: string; // texto pequeño sobre el título
+  titulo?: string;
+  intro?: string; // párrafo corto bajo el título
+  fondo?: "blanco" | "gris"; // color de fondo de la sección
+}
+
+const { id, etiqueta, titulo, intro, fondo = "blanco" } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    "scroll-mt-24 border-b border-borde",
+    fondo === "gris" ? "bg-gris-claro" : "bg-blanco",
+  ]}
+>
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+    {etiqueta && (
+      <p class="text-sm font-bold tracking-[0.25em] text-verde-oscuro uppercase">{etiqueta}</p>
+    )}
+    {titulo && (
+      <h2 class="mt-2 text-4xl font-semibold leading-tight md:text-5xl" data-revelar>
+        {titulo}
+      </h2>
+    )}
+    {intro && <p class="mt-4 max-w-2xl text-lg text-gris">{intro}</p>}
+    <div class:list={[(titulo || intro) && "mt-10"]}>
+      <slot />
+    </div>
+  </div>
+</section>

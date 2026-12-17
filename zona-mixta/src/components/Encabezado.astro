@@ -1,0 +1,62 @@
+---
+/*
+  Encabezado fijo del sitio: logo, menú de navegación y botón de redes.
+  En computadora el menú se ve en barra horizontal; en celular se despliega con <details>.
+*/
+import { Image } from "astro:assets";
+import Boton from "./ui/Boton.astro";
+import logo from "../assets/logo-zona-mixta.png";
+import { sitio } from "../datos/sitio";
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-borde bg-blanco/95 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
+    <a href="/" class="flex items-center">
+      <Image src={logo} alt="Zona Mixta" class="h-16 w-auto" loading="eager" />
+    </a>
+
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-4 text-sm font-bold">
+        {sitio.menu.map((enlace) => (
+          <li>
+            <a href={enlace.href} class="text-negro transition hover:text-verde-oscuro">
+              {enlace.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:block">
+        <Boton href={sitio.whatsapp ? `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent("Hola, Zona Mixta. Quisiera compartir una consulta o información deportiva")}` : "/contacto"}>{sitio.whatsapp ? "WhatsApp" : "Escríbenos"}</Boton>
+      </div>
+
+      <details class="lg:hidden">
+        <summary class="cursor-pointer list-none rounded-zm border border-negro px-4 py-2 font-bold text-negro">
+          Menú
+        </summary>
+        <nav
+          aria-label="Principal móvil"
+          class="absolute top-full right-0 left-0 border-b border-borde bg-blanco shadow-suave"
+        >
+          <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6">
+            {sitio.menu.map((enlace) => (
+              <li>
+                <a
+                  href={enlace.href}
+                  class="block rounded-zm px-3 py-2 text-lg font-bold text-negro transition hover:bg-gris-claro hover:text-verde-oscuro"
+                >
+                  {enlace.texto}
+                </a>
+              </li>
+            ))}
+            <li class="pt-2">
+              <Boton href={sitio.whatsapp ? `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent("Hola, Zona Mixta. Quisiera compartir una consulta o información deportiva")}` : "/contacto"}>{sitio.whatsapp ? "WhatsApp" : "Escríbenos"}</Boton>
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

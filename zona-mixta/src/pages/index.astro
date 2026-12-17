@@ -1,0 +1,22 @@
+---
+/*
+  Página de inicio (ruta "/").
+  Solo importa el Layout y ordena las secciones; cada sección es un componente.
+*/
+import Layout from "../layouts/Layout.astro";
+import BarraResultados from "../components/inicio/BarraResultados.astro";
+import Portada from "../components/inicio/Portada.astro";
+import Deportes from "../components/inicio/Deportes.astro";
+import LoQueEncontraras from "../components/inicio/LoQueEncontraras.astro";
+import Siguenos from "../components/inicio/Siguenos.astro";
+---
+
+<Layout title="Zona Mixta | El deporte, sin perderte nada">
+  <BarraResultados />
+  <Portada />
+  <section class="mx-auto max-w-6xl px-4 py-10"><h2 class="text-3xl font-bold">Noticias recientes</h2><p class="mt-2 text-gris">Guías editoriales de Zona Mixta · 3 de diciembre de 2026</p><div class="mt-5 grid gap-4 sm:grid-cols-3">{[{t:"Cómo leer un marcador de fútbol",c:"Fútbol",h:"/resultados#futbol"},{t:"Qué dicen las estadísticas de un jugador",c:"Análisis",h:"/analisis"},{t:"El deporte más allá del fútbol",c:"Disciplinas",h:"/disciplinas"}].map(n=><a href={n.h} class="rounded-zm border border-borde p-5"><img src="/noticias-deporte.jpg" alt="Implementos deportivos" class="mb-3 aspect-video w-full rounded-zm object-cover"/><p class="text-sm font-bold text-verde-oscuro">{n.c}</p><h3 class="my-2 text-xl font-bold">{n.t}</h3><time datetime="2026-12-03" class="text-sm text-gris">3 dic. 2026</time></a>)}</div></section>
+  <section class="mx-auto max-w-6xl px-4 pb-10"><div class="rounded-zm bg-gris-claro p-6"><p class="text-sm font-bold text-verde-oscuro">CONTENIDO DESTACADO</p><h2 class="mt-2 text-3xl font-bold">El rendimiento también se mide</h2><p class="my-3 text-gris">Explora las diferencias entre perfiles de futbolistas con el comparador interactivo.</p><a href="/analisis" class="font-bold text-verde-oscuro">Abrir comparador →</a></div></section>
+  <Deportes />
+  <LoQueEncontraras />
+  <Siguenos />
+</Layout>

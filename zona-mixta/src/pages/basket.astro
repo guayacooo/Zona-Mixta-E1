@@ -1,0 +1,38 @@
+---
+/*
+  Página Basket (ruta "/basket").
+  Los puntos de cobertura se pasan como datos al componente CoberturaDeporte.
+*/
+import Layout from "../layouts/Layout.astro";
+import CabeceraPagina from "../components/ui/CabeceraPagina.astro";
+import CoberturaDeporte from "../components/deportes/CoberturaDeporte.astro";
+import Siguenos from "../components/inicio/Siguenos.astro";
+
+const puntos = [
+  {
+    titulo: "Liga nacional",
+    texto: "Resultados, posiciones y figuras del baloncesto ecuatoriano.",
+  },
+  {
+    titulo: "NBA",
+    texto: "Lo más importante de la noche: marcadores, récords y jugadas destacadas.",
+  },
+  {
+    titulo: "Estadísticas",
+    texto: "Puntos, rebotes y asistencias explicados para entender quién hizo la diferencia.",
+  },
+];
+---
+
+<Layout
+  title="Basket | Zona Mixta"
+  description="Basket en Zona Mixta: liga nacional, NBA y torneos internacionales, con estadísticas y las jugadas clave."
+>
+  <CabeceraPagina
+    etiqueta="Deporte"
+    titulo="Basket"
+    texto="Liga nacional, NBA y torneos internacionales, con los números que explican cada partido."
+  />
+  <CoberturaDeporte deporte="Basket" puntos={puntos} />
+  <Siguenos />
+</Layout>

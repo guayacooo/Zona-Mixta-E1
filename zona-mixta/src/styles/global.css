@@ -1,0 +1,107 @@
+/*
+  Hoja de estilos global de Zona Mixta.
+  Aquí viven las decisiones de diseño: tipografías, colores y sombras.
+  Los componentes usan las clases que salen de estos tokens (bg-blanco, text-negro, bg-verde...).
+*/
+
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   1. Tipografías locales (copiadas de pack/fuentes a public/fonts)
+   --------------------------------------------------------------- */
+
+/* Títulos y frases destacadas */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-display-variable.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Párrafos, menú y botones */
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/lato-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/lato-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------
+   2. Tokens de diseño: paleta Zona Mixta (blanco, negro y verde)
+   --------------------------------------------------------------- */
+
+@theme {
+  --color-*: initial;
+
+  --color-blanco: #ffffff; /* fondo general */
+  --color-negro: #111111; /* texto principal y fondos oscuros */
+  --color-verde: #16a34a; /* botones y resaltados */
+  --color-verde-oscuro: #15803d; /* hover del botón y texto verde pequeño (se lee mejor) */
+  --color-gris-claro: #f4f4f2; /* tarjetas y superficies */
+  --color-gris: #55555a; /* texto secundario */
+  --color-borde: #e2e2de; /* líneas y separadores */
+
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-zm: 12px;
+
+  --shadow-suave: 0 4px 16px 0 rgba(17, 17, 17, 0.08);
+  --shadow-suave-lg: 0 10px 28px 0 rgba(17, 17, 17, 0.14);
+}
+
+/* ---------------------------------------------------------------
+   3. Estilos base
+   --------------------------------------------------------------- */
+
+@layer base {
+  html {
+    @apply bg-blanco font-sans text-negro antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-verde text-blanco;
+  }
+
+  /* Foco visible para navegación con teclado */
+  :focus-visible {
+    outline: 3px solid var(--color-verde);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Animaciones de revelado */
+  html.animar [data-revelar],
+  html.animar [data-revelar-cascada] > * {
+    opacity: 0;
+  }
+}
+
+/* E1: legibilidad, medios fluidos y navegación móvil. */
+body { min-width: 0; }
+main, section { min-width: 0; }
+img { max-width: 100%; height: auto; }
+header img { height: 64px; width: auto; max-width: 130px; object-fit: contain; }
+@media (max-width: 380px) { header img { max-width: 105px; } header summary { padding-inline: 12px; } }

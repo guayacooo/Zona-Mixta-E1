@@ -1,0 +1,28 @@
+---
+/*
+  Síguenos: bloque de cierre en fondo negro con un botón por cada red social.
+  Se usa en el Inicio y en las páginas de cada deporte.
+*/
+import Boton from "../ui/Boton.astro";
+import { sitio } from "../../datos/sitio";
+---
+
+<section id="siguenos" class="bg-negro text-blanco">
+  <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 md:py-24" data-revelar>
+    <p class="text-sm font-bold tracking-[0.25em] text-verde uppercase">Síguenos</p>
+    <h2 class="mt-3 text-4xl font-semibold leading-tight md:text-5xl">
+      Que no se te pase <em class="text-verde">ningún partido.</em>
+    </h2>
+    <p class="mt-5 text-lg text-blanco/80">
+      Explora nuestros resultados y análisis deportivos.
+    </p>
+    {sitio.redes.length === 0 && <div class="mt-6"><Boton href="/resultados">Ver resultados</Boton></div>}
+    <ul class="mt-8 flex flex-wrap justify-center gap-4">
+      {sitio.redes.map((red) => (
+        <li>
+          <Boton href={red.href}>{red.nombre}</Boton>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

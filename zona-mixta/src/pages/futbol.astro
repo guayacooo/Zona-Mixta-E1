@@ -1,0 +1,38 @@
+---
+/*
+  Página Fútbol (ruta "/futbol").
+  Los puntos de cobertura se pasan como datos al componente CoberturaDeporte.
+*/
+import Layout from "../layouts/Layout.astro";
+import CabeceraPagina from "../components/ui/CabeceraPagina.astro";
+import CoberturaDeporte from "../components/deportes/CoberturaDeporte.astro";
+import Siguenos from "../components/inicio/Siguenos.astro";
+
+const puntos = [
+  {
+    titulo: "LigaPro",
+    texto: "Resultados de cada fecha, tabla de posiciones y lo más destacado de la jornada.",
+  },
+  {
+    titulo: "La Tri",
+    texto: "Convocatorias, eliminatorias y la palabra de jugadores y cuerpo técnico.",
+  },
+  {
+    titulo: "Ligas del mundo",
+    texto: "Premier, LaLiga, Champions y Libertadores, con los ecuatorianos que juegan fuera.",
+  },
+];
+---
+
+<Layout
+  title="Fútbol | Zona Mixta"
+  description="Fútbol en Zona Mixta: LigaPro, la Selección de Ecuador y las grandes ligas, con resultados, análisis y entrevistas."
+>
+  <CabeceraPagina
+    etiqueta="Deporte"
+    titulo="Fútbol"
+    texto="De la LigaPro a la Tri y las grandes ligas: lo que pasó en la cancha y lo que se dijo después."
+  />
+  <CoberturaDeporte deporte="Fútbol" puntos={puntos} />
+  <Siguenos />
+</Layout>

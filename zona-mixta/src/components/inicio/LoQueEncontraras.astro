@@ -1,0 +1,43 @@
+---
+/*
+  Lo que encontrarás: los tres tipos de contenido de Zona Mixta.
+  Explica también de dónde viene el nombre de la marca.
+*/
+import Seccion from "../ui/Seccion.astro";
+
+const contenidos = [
+  {
+    numero: "01",
+    titulo: "Resultados",
+    texto: "Marcadores, tablas y lo esencial de cada jornada, sin tener que buscar en diez sitios.",
+  },
+  {
+    numero: "02",
+    titulo: "Análisis",
+    texto: "Por qué ganó quien ganó: tácticas, rachas y los números detrás del partido.",
+  },
+  {
+    numero: "03",
+    titulo: "Entrevistas",
+    texto: "Lo que dicen jugadores y entrenadores apenas termina el partido.",
+  },
+];
+---
+
+<Seccion
+  id="contenido-zm"
+  etiqueta="¿Por qué Zona Mixta?"
+  titulo="Lo que encontrarás"
+  intro="La zona mixta es el pasillo del estadio donde jugadores y periodistas se cruzan al final del partido. De ahí viene nuestro nombre y nuestra forma de contar el deporte."
+  fondo="gris"
+>
+  <ul class="grid gap-10 md:grid-cols-3" data-revelar-cascada>
+    {contenidos.map((c) => (
+      <li class="border-l-4 border-verde pl-6">
+        <p class="font-serif text-4xl text-verde-oscuro">{c.numero}</p>
+        <h3 class="mt-2 text-2xl font-semibold">{c.titulo}</h3>
+        <p class="mt-2 text-gris">{c.texto}</p>
+      </li>
+    ))}
+  </ul>
+</Seccion>
