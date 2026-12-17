@@ -1,5 +1,27 @@
 ---
-import Layout from '../layouts/Layout.astro';
-const deportes=[{nombre:'Básquet',href:'/basket',texto:'Liga nacional y NBA.'},{nombre:'Ecuavolley',href:'/ecuavolley',texto:'Torneos y cultura ecuatoriana.'},{nombre:'Tenis',href:'/resultados#tenis',texto:'Marcadores por sets.'},{nombre:'Atletismo',href:'/resultados#atletismo',texto:'Tiempos y rendimiento.'}];
+import Layout from "../layouts/Layout.astro";
+const deportes = [
+  { nombre: "Básquet", href: "/basket", texto: "Liga nacional y NBA." },
+  { nombre: "Ecuavolley", href: "/ecuavolley", texto: "Torneos y cultura ecuatoriana." },
+  { nombre: "Tenis", href: "/resultados#tenis", texto: "Marcadores por sets." },
+  { nombre: "Atletismo", href: "/resultados#atletismo", texto: "Tiempos y rendimiento." },
+];
 ---
-<Layout title="Otras disciplinas | Zona Mixta"><section class="mx-auto max-w-6xl px-4 py-10"><h1 class="text-4xl font-bold">Otras disciplinas</h1><div class="mt-6 grid gap-4 sm:grid-cols-2">{deportes.map(d=><a href={d.href} class="rounded-zm border border-borde p-6 hover:border-verde"><h2 class="text-2xl font-bold">{d.nombre}</h2><p class="mt-2 text-gris">{d.texto}</p><span class="text-verde-oscuro font-bold">Explorar →</span></a>)}</div></section></Layout>
+
+<Layout
+  title="Otras disciplinas | Zona Mixta"
+  description="Explora otras disciplinas deportivas en Zona Mixta: básquet, ecuavolley, tenis y atletismo, con acceso a guías y ejemplos de resultados deportivos."
+>
+  <section class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="text-4xl font-bold">Otras disciplinas</h1>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {deportes.map((d) => (
+        <a href={d.href} class="rounded-zm border border-borde p-6 hover:border-verde">
+          <h2 class="text-2xl font-bold">{d.nombre}</h2>
+          <p class="mt-2 text-gris">{d.texto}</p>
+          <span class="text-verde-oscuro font-bold">Explorar →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

@@ -15,6 +15,6 @@ export const sitio = {
     { texto: "Resultados", href: "/resultados" },
     { texto: "Análisis", href: "/analisis" },
   ],
-  redes: [] as {nombre: string; href: string}[],
+  redes: [] as { nombre: string; href: string }[],
   pie: "© 2026 Zona Mixta. El deporte, sin perderte nada.",
 };

@@ -100,8 +100,28 @@
 }
 
 /* E1: legibilidad, medios fluidos y navegación móvil. */
-body { min-width: 0; }
-main, section { min-width: 0; }
-img { max-width: 100%; height: auto; }
-header img { height: 64px; width: auto; max-width: 130px; object-fit: contain; }
-@media (max-width: 380px) { header img { max-width: 105px; } header summary { padding-inline: 12px; } }
+body {
+  min-width: 0;
+}
+main,
+section {
+  min-width: 0;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+header img {
+  height: 64px;
+  width: auto;
+  max-width: 130px;
+  object-fit: contain;
+}
+@media (max-width: 380px) {
+  header img {
+    max-width: 105px;
+  }
+  header summary {
+    padding-inline: 12px;
+  }
+}

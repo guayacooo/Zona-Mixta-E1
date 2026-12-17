@@ -13,10 +13,12 @@ import { sitio } from "../../datos/sitio";
     <h2 class="mt-3 text-4xl font-semibold leading-tight md:text-5xl">
       Que no se te pase <em class="text-verde">ningún partido.</em>
     </h2>
-    <p class="mt-5 text-lg text-blanco/80">
-      Explora nuestros resultados y análisis deportivos.
-    </p>
-    {sitio.redes.length === 0 && <div class="mt-6"><Boton href="/resultados">Ver resultados</Boton></div>}
+    <p class="mt-5 text-lg text-blanco/80">Explora nuestros resultados y análisis deportivos.</p>
+    {sitio.redes.length === 0 && (
+      <div class="mt-6">
+        <Boton href="/resultados">Ver resultados</Boton>
+      </div>
+    )}
     <ul class="mt-8 flex flex-wrap justify-center gap-4">
       {sitio.redes.map((red) => (
         <li>

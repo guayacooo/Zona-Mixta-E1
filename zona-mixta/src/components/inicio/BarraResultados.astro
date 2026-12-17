@@ -1,21 +1,87 @@
 ---
-import { resultados } from '../../datos/resultados';
+import { resultados } from "../../datos/resultados";
 ---
+
 <section class="marcadores" aria-label="Barra de resultados deportivos">
- <div class="mx-auto max-w-6xl px-4 py-5 sm:px-6">
-  <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-2xl font-bold">Resultados deportivos</h2><a class="font-bold text-verde-oscuro" href="/resultados">Ver todos →</a></div>
-  <p class="mb-3 text-sm text-gris">Marcadores de demostración · Desliza para explorar</p>
-  <div class="pista" tabindex="0" aria-label="Marcadores, desplazamiento horizontal">
-   {resultados.map(r => <a class="marcador" href={`/resultados#${r.id}`}><span class="text-xs font-bold text-verde-oscuro">{r.deporte} · {r.estado}</span><span class="text-xs text-gris">{r.torneo}</span><strong>{r.local}</strong><b class="puntos">{r.marcador}</b><strong>{r.visitante}</strong><span class="text-xs text-verde-oscuro">Ver detalle →</span></a>)}
+  <div class="mx-auto max-w-6xl px-4 py-5 sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-2xl font-bold">Resultados deportivos</h2>
+      <a class="font-bold text-verde-oscuro" href="/resultados">
+        Ver todos →
+      </a>
+    </div>
+    <p class="mb-3 text-sm text-gris">Marcadores de demostración · Desliza para explorar</p>
+    <div class="pista" tabindex="0" aria-label="Marcadores, desplazamiento horizontal">
+      {resultados.map((r) => (
+        <a class="marcador" href={`/resultados#${r.id}`}>
+          <span class="text-xs font-bold text-verde-oscuro">
+            {r.deporte} · {r.estado}
+          </span>
+          <span class="text-xs text-gris">{r.torneo}</span>
+          <strong>{r.local}</strong>
+          <b class="puntos">{r.marcador}</b>
+          <strong>{r.visitante}</strong>
+          <span class="text-xs text-verde-oscuro">Ver detalle →</span>
+        </a>
+      ))}
+    </div>
+    <div class="mt-3 flex gap-2">
+      <button type="button" data-prev aria-label="Resultados anteriores">
+        ←
+      </button>
+      <button type="button" data-next aria-label="Resultados siguientes">
+        →
+      </button>
+    </div>
   </div>
-  <div class="mt-3 flex gap-2"><button type="button" data-prev aria-label="Resultados anteriores">←</button><button type="button" data-next aria-label="Resultados siguientes">→</button></div>
- </div>
 </section>
 <style>
-.marcadores{background:#f4f4f2;border-bottom:1px solid #e2e2de}.pista{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;min-width:0}.marcador{display:grid;gap:5px;flex:0 0 225px;scroll-snap-align:start;padding:14px;background:white;border:1px solid #ddd;border-radius:12px;color:#111;text-decoration:none}.marcador:hover{border-color:#15803d}.puntos{font-size:26px;font-variant-numeric:tabular-nums}.marcadores button{border:1px solid #15803d;border-radius:8px;padding:6px 16px;color:#15803d;cursor:pointer;background:white}
+  .marcadores {
+    background: #f4f4f2;
+    border-bottom: 1px solid #e2e2de;
+  }
+  .pista {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 4px 12px;
+    min-width: 0;
+  }
+  .marcador {
+    display: grid;
+    gap: 5px;
+    flex: 0 0 225px;
+    scroll-snap-align: start;
+    padding: 14px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    color: #111;
+    text-decoration: none;
+  }
+  .marcador:hover {
+    border-color: #15803d;
+  }
+  .puntos {
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+  }
+  .marcadores button {
+    border: 1px solid #15803d;
+    border-radius: 8px;
+    padding: 6px 16px;
+    color: #15803d;
+    cursor: pointer;
+    background: white;
+  }
 </style>
 <script>
- const pista = document.querySelector<HTMLElement>('.pista');
- document.querySelector('[data-prev]')?.addEventListener('click',()=>pista?.scrollBy({left:-237,behavior:'smooth'}));
- document.querySelector('[data-next]')?.addEventListener('click',()=>pista?.scrollBy({left:237,behavior:'smooth'}));
+  const pista = document.querySelector<HTMLElement>(".pista");
+  document
+    .querySelector("[data-prev]")
+    ?.addEventListener("click", () => pista?.scrollBy({ left: -237, behavior: "smooth" }));
+  document
+    .querySelector("[data-next]")
+    ?.addEventListener("click", () => pista?.scrollBy({ left: 237, behavior: "smooth" }));
 </script>

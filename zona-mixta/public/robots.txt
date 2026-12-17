@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zona-mixta-final.pages.dev/sitemap-index.xml

@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import Boton from "../components/ui/Boton.astro";
+---
+
+<Layout
+  title="Página no encontrada | Zona Mixta"
+  description="La página deportiva que buscas no está disponible en Zona Mixta. Regresa al inicio para explorar fútbol, otras disciplinas, resultados y análisis."
+>
+  <section class="py-24 md:py-32">
+    <Contenedor>
+      <p class="text-sm font-bold uppercase tracking-widest text-verde-oscuro">Error 404</p>
+      <h1 class="mt-4 text-5xl md:text-7xl">Fuera de la cancha</h1>
+      <p class="mt-6 max-w-xl text-lg text-gris">
+        Esta página no existe o cambió de dirección. Vuelve al inicio para seguir disfrutando del
+        deporte.
+      </p>
+      <div class="mt-10">
+        <Boton href="/">Volver al inicio</Boton>
+      </div>
+    </Contenedor>
+  </section>
+</Layout>

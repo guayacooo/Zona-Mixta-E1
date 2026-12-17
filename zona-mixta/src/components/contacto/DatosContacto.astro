@@ -15,10 +15,22 @@ import { sitio } from "../../datos/sitio";
       <p class="mt-3 text-gris">
         ¿Tienes un dato, un resultado de tu campeonato o una idea para una nota? Cuéntanos.
       </p>
-      {sitio.correo ? <p class="mt-4 text-lg font-bold">{sitio.correo}</p> : <p class="mt-4 text-gris">Correo oficial pendiente de confirmación.</p>}
+      {sitio.correo ? (
+        <p class="mt-4 text-lg font-bold">{sitio.correo}</p>
+      ) : (
+        <p class="mt-4 text-gris">Correo oficial pendiente de confirmación.</p>
+      )}
       <div class="mt-6">
         {sitio.correo && <Boton href={`mailto:${sitio.correo}`}>Enviar correo</Boton>}
-        {sitio.whatsapp ? <Boton href={`https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent("Hola, Zona Mixta. Quisiera compartir una consulta o información deportiva")}`}>WhatsApp</Boton> : <p class="text-gris">WhatsApp oficial pendiente de confirmación.</p>}
+        {sitio.whatsapp ? (
+          <Boton
+            href={`https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent("Hola, Zona Mixta. Quisiera compartir una consulta o información deportiva")}`}
+          >
+            WhatsApp
+          </Boton>
+        ) : (
+          <p class="text-gris">WhatsApp oficial pendiente de confirmación.</p>
+        )}
       </div>
     </Contenedor>
 
@@ -27,7 +39,9 @@ import { sitio } from "../../datos/sitio";
       <p class="mt-3 text-gris">
         Ahí publicamos primero los resultados, los resúmenes y las entrevistas.
       </p>
-      {sitio.redes.length === 0 && <p class="mt-4 text-gris">Perfiles oficiales pendientes de confirmación.</p>}
+      {sitio.redes.length === 0 && (
+        <p class="mt-4 text-gris">Perfiles oficiales pendientes de confirmación.</p>
+      )}
       <ul class="mt-6 flex flex-wrap gap-3">
         {sitio.redes.map((red) => (
           <li>

@@ -29,7 +29,15 @@ import { sitio } from "../datos/sitio";
 
     <div class="flex items-center gap-3">
       <div class="hidden sm:block">
-        <Boton href={sitio.whatsapp ? `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent("Hola, Zona Mixta. Quisiera compartir una consulta o información deportiva")}` : "/contacto"}>{sitio.whatsapp ? "WhatsApp" : "Escríbenos"}</Boton>
+        <Boton
+          href={
+            sitio.whatsapp
+              ? `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent("Hola, Zona Mixta. Quisiera compartir una consulta o información deportiva")}`
+              : "/contacto"
+          }
+        >
+          {sitio.whatsapp ? "WhatsApp" : "Escríbenos"}
+        </Boton>
       </div>
 
       <details class="lg:hidden">
@@ -52,7 +60,15 @@ import { sitio } from "../datos/sitio";
               </li>
             ))}
             <li class="pt-2">
-              <Boton href={sitio.whatsapp ? `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent("Hola, Zona Mixta. Quisiera compartir una consulta o información deportiva")}` : "/contacto"}>{sitio.whatsapp ? "WhatsApp" : "Escríbenos"}</Boton>
+              <Boton
+                href={
+                  sitio.whatsapp
+                    ? `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent("Hola, Zona Mixta. Quisiera compartir una consulta o información deportiva")}`
+                    : "/contacto"
+                }
+              >
+                {sitio.whatsapp ? "WhatsApp" : "Escríbenos"}
+              </Boton>
             </li>
           </ul>
         </nav>
