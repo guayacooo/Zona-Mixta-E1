@@ -23,7 +23,7 @@ export function iniciarAnimaciones(): void {
       () => {
         animate(
           elemento,
-          { opacity: [0, 1], y: [DESPLAZAMIENTO, 0] },
+          { y: [DESPLAZAMIENTO, 0] },
           { duration: 0.6, ease: "easeOut" },
         );
       },
@@ -38,7 +38,7 @@ export function iniciarAnimaciones(): void {
       () => {
         animate(
           hijos,
-          { opacity: [0, 1], y: [DESPLAZAMIENTO, 0] },
+          { y: [DESPLAZAMIENTO, 0] },
           { duration: 0.5, ease: "easeOut", delay: stagger(0.12) },
         );
       },
