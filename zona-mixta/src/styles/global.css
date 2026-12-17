@@ -45,8 +45,8 @@
 
   --color-blanco: #ffffff; /* fondo general */
   --color-negro: #111111; /* texto principal y fondos oscuros */
-  --color-verde: #16a34a; /* botones y resaltados */
-  --color-verde-oscuro: #15803d; /* hover del botón y texto verde pequeño (se lee mejor) */
+  --color-verde: #15803d; /* botones y resaltados */
+--color-verde-oscuro: #166534; /* hover y texto verde */
   --color-gris-claro: #f4f4f2; /* tarjetas y superficies */
   --color-gris: #55555a; /* texto secundario */
   --color-borde: #e2e2de; /* líneas y separadores */
